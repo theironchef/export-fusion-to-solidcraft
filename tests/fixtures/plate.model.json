@@ -1,0 +1,444 @@
+{
+ "source": {
+  "design": "plate (hand-written fixture)",
+  "fusion": "none"
+ },
+ "parameters": [
+  {
+   "name": "L",
+   "expression": "80 mm",
+   "unit": "mm",
+   "value": 80
+  },
+  {
+   "name": "W",
+   "expression": "50 mm",
+   "unit": "mm",
+   "value": 50
+  },
+  {
+   "name": "T",
+   "expression": "6 mm",
+   "unit": "mm",
+   "value": 6
+  },
+  {
+   "name": "n",
+   "expression": "4",
+   "unit": "",
+   "value": 4
+  },
+  {
+   "name": "half",
+   "expression": "L / 2 - 20 mm",
+   "unit": "mm",
+   "value": 20
+  }
+ ],
+ "timeline": [
+  {
+   "type": "sketch",
+   "name": "Sketch1",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "start": [
+      -40,
+      -25
+     ],
+     "end": [
+      40,
+      -25
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "start": [
+      40,
+      -25
+     ],
+     "end": [
+      40,
+      25
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "start": [
+      40,
+      25
+     ],
+     "end": [
+      -40,
+      25
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "start": [
+      -40,
+      25
+     ],
+     "end": [
+      -40,
+      -25
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    },
+    {
+     "key": "line:4",
+     "kind": "line",
+     "start": [
+      -40,
+      -25
+     ],
+     "end": [
+      40,
+      25
+     ],
+     "construction": true,
+     "points": {
+      "start": 1,
+      "end": 3
+     }
+    },
+    {
+     "key": "circle:0",
+     "kind": "circle",
+     "center": [
+      0,
+      0
+     ],
+     "radius": 5,
+     "points": {
+      "center": 0
+     }
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "horizontal",
+     "line": "line:0"
+    },
+    {
+     "kind": "vertical",
+     "line": "line:1"
+    },
+    {
+     "kind": "horizontal",
+     "line": "line:2"
+    },
+    {
+     "kind": "vertical",
+     "line": "line:3"
+    },
+    {
+     "kind": "midpoint",
+     "point": 0,
+     "line": "line:4"
+    },
+    {
+     "kind": "perpendicular",
+     "a": {
+      "curve": "line:0"
+     },
+     "b": {
+      "curve": "line:1"
+     }
+    }
+   ],
+   "dimensions": [
+    {
+     "type": "distance",
+     "entities": [
+      {
+       "point": 1
+      },
+      {
+       "point": 2
+      }
+     ],
+     "value": {
+      "v": 80,
+      "expr": "L",
+      "kind": "length"
+     }
+    },
+    {
+     "type": "distance",
+     "entities": [
+      {
+       "curve": "line:0"
+      },
+      {
+       "curve": "line:2"
+      }
+     ],
+     "value": {
+      "v": 50,
+      "expr": "W",
+      "kind": "length"
+     }
+    },
+    {
+     "type": "diameter",
+     "entities": [
+      {
+       "curve": "circle:0"
+      }
+     ],
+     "value": {
+      "v": 10,
+      "expr": "10 mm",
+      "kind": "length"
+     }
+    }
+   ]
+  },
+  {
+   "type": "extrude",
+   "name": "Extrude1",
+   "sketch": "Sketch1",
+   "profiles": [
+    {
+     "curves": [
+      "line:0",
+      "line:1",
+      "line:2",
+      "line:3"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 6,
+    "expr": "T",
+    "kind": "length"
+   },
+   "new_bodies": [
+    "Plate"
+   ]
+  },
+  {
+   "type": "fillet",
+   "name": "Fillet1",
+   "sets": [
+    {
+     "edges": [
+      [
+       40,
+       25,
+       3
+      ],
+      [
+       -40,
+       25,
+       3
+      ],
+      [
+       40,
+       -25,
+       3
+      ],
+      [
+       -40,
+       -25,
+       3
+      ]
+     ],
+     "radius": {
+      "v": 5,
+      "expr": "5 mm",
+      "kind": "length"
+     },
+     "tangent_chain": true,
+     "body": "Plate"
+    }
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Sketch2",
+   "plane": {
+    "origin": [
+     0,
+     0,
+     6
+    ],
+    "x_dir": [
+     1,
+     0,
+     0
+    ],
+    "y_dir": [
+     0,
+     1,
+     0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "circle:0",
+     "kind": "circle",
+     "center": [
+      20,
+      0
+     ],
+     "radius": 2,
+     "points": {
+      "center": 7
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": [
+    {
+     "type": "horizontal",
+     "entities": [
+      {
+       "point": 0
+      },
+      {
+       "point": 7
+      }
+     ],
+     "value": {
+      "v": 20,
+      "expr": "half",
+      "kind": "length"
+     }
+    },
+    {
+     "type": "vertical",
+     "entities": [
+      {
+       "point": 0
+      },
+      {
+       "point": 7
+      }
+     ],
+     "value": {
+      "v": 0,
+      "expr": "0 mm",
+      "kind": "length"
+     }
+    },
+    {
+     "type": "diameter",
+     "entities": [
+      {
+       "curve": "circle:0"
+      }
+     ],
+     "value": {
+      "v": 4,
+      "expr": "d7 * 2",
+      "kind": "length"
+     }
+    }
+   ]
+  },
+  {
+   "type": "extrude",
+   "name": "Extrude2",
+   "sketch": "Sketch2",
+   "profiles": [
+    {
+     "curves": [
+      "circle:0"
+     ]
+    }
+   ],
+   "operation": "cut",
+   "direction": "negative",
+   "distance": {
+    "v": 6,
+    "expr": "T",
+    "kind": "length"
+   }
+  },
+  {
+   "type": "pattern_circular",
+   "name": "CircularPattern1",
+   "features": [
+    "Extrude2"
+   ],
+   "axis": {
+    "kind": "world",
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ]
+   },
+   "count": {
+    "v": 4,
+    "expr": "n",
+    "kind": "count"
+   },
+   "angle": {
+    "v": 360,
+    "expr": "360 deg",
+    "kind": "angle"
+   }
+  },
+  {
+   "type": "unsupported",
+   "name": "Thread1",
+   "fusion_type": "ThreadFeature",
+   "reason": "not exported yet"
+  }
+ ],
+ "bodies": [
+  {
+   "name": "Plate",
+   "volume_mm3": 23098.40710525538,
+   "area_mm2": 0
+  }
+ ]
+}

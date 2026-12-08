@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "b7b0c5f2-3f5e-4c59-9a55-6a3a3e0f5d11",
+  "author": "",
+  "description": {
+    "": "Exports the design's parameters and timeline as a SolidCraft command script."
+  },
+  "version": "0.1.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}
