@@ -54,6 +54,14 @@ def _value(param, kind=None):
     return {"v": v, "expr": param.expression, "kind": kind}
 
 
+def _all_extent(extent):
+    """A hole's "All" extent, which Fusion reports as AllExtentDefinition, not ThroughAllExtentDefinition."""
+    try:
+        return extent.objectType.split("::")[-1] == "AllExtentDefinition"
+    except Exception:
+        return False
+
+
 def _same(a, b):
     try:
         return a == b
@@ -370,7 +378,7 @@ class Extractor:
         def side(extent, taper):
             if _is(extent, f.DistanceExtentDefinition):
                 return {"distance": _value(extent.distance), "taper": _value(taper, "angle")}
-            if _is(extent, f.ThroughAllExtentDefinition):
+            if _is(extent, f.ThroughAllExtentDefinition) or _all_extent(extent):
                 return {"through_all": True}
             return None
 
@@ -556,7 +564,7 @@ class Extractor:
         if _is(ext, f.DistanceExtentDefinition):
             item["depth"] = _value(ext.distance)
             item["tip_angle"] = _value(feat.tipAngle, "angle")
-        elif not _is(ext, f.ThroughAllExtentDefinition):
+        elif not (_is(ext, f.ThroughAllExtentDefinition) or _all_extent(ext)):
             return self.unsupported(feat, item, "it ends on an object, which is not exported yet")
         kind = feat.holeType
         if kind == f.HoleTypes.CounterboreHoleType:

@@ -1,0 +1,457 @@
+{
+ "source": {
+  "design": "Untitled",
+  "fusion": "2707.1.23"
+ },
+ "parameters": [
+  {
+   "name": "WallT",
+   "expression": "2 mm",
+   "unit": "mm",
+   "value": 2.0,
+   "comment": ""
+  },
+  {
+   "name": "BoxH",
+   "expression": "20 mm",
+   "unit": "mm",
+   "value": 20.0,
+   "comment": ""
+  }
+ ],
+ "timeline": [
+  {
+   "type": "sketch",
+   "name": "Slot",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      15.0,
+      0.0
+     ],
+     "end": [
+      45.0,
+      0.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      45.0,
+      30.0
+     ],
+     "end": [
+      15.0,
+      30.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "arc:0",
+     "kind": "arc",
+     "construction": false,
+     "center": [
+      45.0,
+      15.0
+     ],
+     "start": [
+      45.0,
+      0.0
+     ],
+     "end": [
+      45.0,
+      30.0
+     ],
+     "points": {
+      "center": 5,
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "arc:1",
+     "kind": "arc",
+     "construction": false,
+     "center": [
+      15.0,
+      15.0
+     ],
+     "start": [
+      15.0,
+      30.0
+     ],
+     "end": [
+      14.999999999999998,
+      0.0
+     ],
+     "points": {
+      "center": 6,
+      "start": 4,
+      "end": 7
+     }
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 7
+     },
+     "b": {
+      "point": 1
+     }
+    }
+   ],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude1",
+   "type": "extrude",
+   "sketch": "Slot",
+   "profiles": [
+    {
+     "curves": [
+      "arc:1",
+      "line:0",
+      "arc:0",
+      "line:1"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 20.0,
+    "expr": "BoxH",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Tray"
+   ]
+  },
+  {
+   "name": "Shell1",
+   "type": "shell",
+   "faces": [
+    [
+     30.0,
+     15.0,
+     20.0
+    ]
+   ],
+   "inside": {
+    "v": 2.0,
+    "expr": "WallT",
+    "kind": "length"
+   },
+   "outside": null,
+   "tangent_chain": false,
+   "body": "Tray",
+   "new_bodies": [
+    "Tray"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Drain",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "circle:0",
+     "kind": "circle",
+     "construction": false,
+     "center": [
+      15.0,
+      10.0
+     ],
+     "radius": 1.9999999999999996,
+     "points": {
+      "center": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude2",
+   "type": "extrude",
+   "sketch": "Drain",
+   "profiles": [
+    {
+     "curves": [
+      "circle:0"
+     ]
+    }
+   ],
+   "operation": "cut",
+   "direction": "positive",
+   "distance": {
+    "v": 2.0,
+    "expr": "WallT",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Tray"
+   ]
+  },
+  {
+   "name": "R-Pattern1",
+   "type": "pattern_rectangular",
+   "features": [
+    "Extrude2"
+   ],
+   "extent": false,
+   "dir1": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "count1": {
+    "v": 4.0,
+    "expr": "4",
+    "kind": "count"
+   },
+   "distance1": {
+    "v": 10.0,
+    "expr": "10 mm",
+    "kind": "length"
+   },
+   "symmetric1": false,
+   "new_bodies": [
+    "Tray"
+   ]
+  },
+  {
+   "name": "Mirror1",
+   "type": "mirror",
+   "features": [
+    "Extrude2",
+    "R-Pattern1"
+   ],
+   "plane": {
+    "origin": [
+     0.0,
+     15.0,
+     0.0
+    ],
+    "normal": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "combine": false,
+   "new_bodies": [
+    "Tray"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Bar",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      27.0,
+      -5.0
+     ],
+     "end": [
+      33.0,
+      -5.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      33.0,
+      -5.0
+     ],
+     "end": [
+      33.0,
+      35.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      33.0,
+      35.0
+     ],
+     "end": [
+      27.0,
+      35.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      27.0,
+      35.0
+     ],
+     "end": [
+      27.0,
+      -5.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude3",
+   "type": "extrude",
+   "sketch": "Bar",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:0",
+      "line:1",
+      "line:2"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 12.000000000000002,
+    "expr": "12 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "start_offset": {
+    "v": 14.000000000000002,
+    "expr": "14 mm",
+    "kind": "length"
+   },
+   "new_bodies": [
+    "Bar"
+   ]
+  },
+  {
+   "name": "Combine1",
+   "type": "combine",
+   "target": "Tray",
+   "tools": [
+    "Bar"
+   ],
+   "operation": "cut",
+   "keep_tools": false,
+   "new_bodies": [
+    "Tray"
+   ]
+  }
+ ],
+ "bodies": [
+  {
+   "name": "Tray",
+   "volume_mm3": 8195.380159104174,
+   "area_mm2": 8752.937648149307
+  }
+ ],
+ "warnings": []
+}

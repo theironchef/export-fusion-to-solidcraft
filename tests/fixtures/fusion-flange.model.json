@@ -1,0 +1,306 @@
+{
+ "source": {
+  "design": "Untitled",
+  "fusion": "2707.1.23"
+ },
+ "parameters": [
+  {
+   "name": "FlangeR",
+   "expression": "30 mm",
+   "unit": "mm",
+   "value": 30.0,
+   "comment": ""
+  },
+  {
+   "name": "BoreR",
+   "expression": "10 mm",
+   "unit": "mm",
+   "value": 10.0,
+   "comment": ""
+  },
+  {
+   "name": "FlangeT",
+   "expression": "8 mm",
+   "unit": "mm",
+   "value": 8.0,
+   "comment": ""
+  },
+  {
+   "name": "BoltDia",
+   "expression": "5 mm",
+   "unit": "mm",
+   "value": 5.0,
+   "comment": ""
+  },
+  {
+   "name": "BoltN",
+   "expression": "6",
+   "unit": "",
+   "value": 6.0,
+   "comment": ""
+  }
+ ],
+ "timeline": [
+  {
+   "type": "sketch",
+   "name": "Section",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      10.0,
+      0.0
+     ],
+     "end": [
+      30.0,
+      0.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      30.0,
+      0.0
+     ],
+     "end": [
+      30.0,
+      -8.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      30.0,
+      -8.0
+     ],
+     "end": [
+      10.0,
+      -8.0
+     ],
+     "points": {
+      "start": 5,
+      "end": 6
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      10.0,
+      -8.0
+     ],
+     "end": [
+      10.0,
+      0.0
+     ],
+     "points": {
+      "start": 7,
+      "end": 8
+     }
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 2
+     },
+     "b": {
+      "point": 3
+     }
+    },
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 4
+     },
+     "b": {
+      "point": 5
+     }
+    },
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 6
+     },
+     "b": {
+      "point": 7
+     }
+    },
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 8
+     },
+     "b": {
+      "point": 1
+     }
+    }
+   ],
+   "dimensions": []
+  },
+  {
+   "name": "Revolve1",
+   "type": "revolve",
+   "sketch": "Section",
+   "profiles": [
+    {
+     "curves": [
+      "line:2",
+      "line:1",
+      "line:0",
+      "line:3"
+     ]
+    }
+   ],
+   "axis": {
+    "kind": "world",
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "operation": "new",
+   "angle": {
+    "v": 360.0,
+    "expr": "360 deg",
+    "kind": "angle"
+   },
+   "symmetric": false,
+   "new_bodies": [
+    "Flange"
+   ]
+  },
+  {
+   "name": "Chamfer1",
+   "type": "chamfer",
+   "sets": [
+    {
+     "edges": [
+      [
+       -30.0,
+       3.673940397442059e-15,
+       8.0
+      ]
+     ],
+     "body": "Flange",
+     "tangent_chain": false,
+     "distance": {
+      "v": 1.0,
+      "expr": "1 mm",
+      "kind": "length"
+     }
+    }
+   ],
+   "new_bodies": [
+    "Flange"
+   ]
+  },
+  {
+   "name": "Hole1",
+   "type": "hole",
+   "positions": [
+    [
+     20.0,
+     0.0,
+     8.0
+    ]
+   ],
+   "direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "diameter": {
+    "v": 5.0,
+    "expr": "BoltDia",
+    "kind": "length"
+   },
+   "hole_type": "simple",
+   "new_bodies": [
+    "Flange"
+   ]
+  },
+  {
+   "name": "C-Pattern1",
+   "type": "pattern_circular",
+   "features": [
+    "Hole1"
+   ],
+   "axis": {
+    "kind": "world",
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "count": {
+    "v": 6.0,
+    "expr": "BoltN",
+    "kind": "count"
+   },
+   "angle": {
+    "v": 360.0,
+    "expr": "360 deg",
+    "kind": "angle"
+   },
+   "symmetric": false,
+   "new_bodies": [
+    "Flange"
+   ]
+  }
+ ],
+ "bodies": [
+  {
+   "name": "Flange",
+   "volume_mm3": 19070.514604841996,
+   "area_mm2": 7443.810899457611
+  }
+ ],
+ "warnings": []
+}

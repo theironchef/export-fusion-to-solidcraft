@@ -1,0 +1,503 @@
+{
+ "source": {
+  "design": "Untitled",
+  "fusion": "2707.1.23"
+ },
+ "parameters": [
+  {
+   "name": "PlateLen",
+   "expression": "80 mm",
+   "unit": "mm",
+   "value": 80.0,
+   "comment": ""
+  },
+  {
+   "name": "PlateWid",
+   "expression": "50 mm",
+   "unit": "mm",
+   "value": 50.0,
+   "comment": ""
+  },
+  {
+   "name": "PlateThk",
+   "expression": "10 mm",
+   "unit": "mm",
+   "value": 10.0,
+   "comment": ""
+  },
+  {
+   "name": "CornerRad",
+   "expression": "4 mm",
+   "unit": "mm",
+   "value": 4.0,
+   "comment": ""
+  },
+  {
+   "name": "HoleDia",
+   "expression": "6 mm",
+   "unit": "mm",
+   "value": 6.000000000000001,
+   "comment": ""
+  }
+ ],
+ "timeline": [
+  {
+   "type": "sketch",
+   "name": "Outline",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      0.0
+     ],
+     "end": [
+      80.0,
+      0.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      80.0,
+      0.0
+     ],
+     "end": [
+      80.0,
+      50.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      80.0,
+      50.0
+     ],
+     "end": [
+      0.0,
+      50.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      50.0
+     ],
+     "end": [
+      0.0,
+      0.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "horizontal",
+     "line": "line:0"
+    },
+    {
+     "kind": "horizontal",
+     "line": "line:2"
+    },
+    {
+     "kind": "vertical",
+     "line": "line:1"
+    },
+    {
+     "kind": "vertical",
+     "line": "line:3"
+    },
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 1
+     },
+     "b": {
+      "point": 0
+     }
+    }
+   ],
+   "dimensions": [
+    {
+     "type": "horizontal",
+     "entities": [
+      {
+       "point": 1
+      },
+      {
+       "point": 2
+      }
+     ],
+     "value": {
+      "v": 80.0,
+      "expr": "PlateLen",
+      "kind": "length"
+     }
+    },
+    {
+     "type": "vertical",
+     "entities": [
+      {
+       "point": 2
+      },
+      {
+       "point": 3
+      }
+     ],
+     "value": {
+      "v": 50.0,
+      "expr": "PlateWid",
+      "kind": "length"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Extrude1",
+   "type": "extrude",
+   "sketch": "Outline",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:0",
+      "line:1",
+      "line:2"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 10.0,
+    "expr": "PlateThk",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Plate"
+   ]
+  },
+  {
+   "name": "Fillet1",
+   "type": "fillet",
+   "sets": [
+    {
+     "edges": [
+      [
+       0.0,
+       50.0,
+       5.0
+      ],
+      [
+       80.0,
+       50.0,
+       5.0
+      ],
+      [
+       80.0,
+       0.0,
+       5.0
+      ],
+      [
+       0.0,
+       0.0,
+       5.0
+      ]
+     ],
+     "radius": {
+      "v": 4.0,
+      "expr": "CornerRad",
+      "kind": "length"
+     },
+     "tangent_chain": false,
+     "body": "Plate"
+    }
+   ],
+   "new_bodies": [
+    "Plate"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Hole",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      4.000000000000002,
+      0.0
+     ],
+     "end": [
+      76.0,
+      0.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      80.0,
+      4.000000000000002
+     ],
+     "end": [
+      80.0,
+      46.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      76.0,
+      50.0
+     ],
+     "end": [
+      4.0000000000000036,
+      50.0
+     ],
+     "points": {
+      "start": 5,
+      "end": 6
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      -6.661338147750939e-15,
+      46.0
+     ],
+     "end": [
+      0.0,
+      4.000000000000004
+     ],
+     "points": {
+      "start": 7,
+      "end": 8
+     }
+    },
+    {
+     "key": "circle:0",
+     "kind": "circle",
+     "construction": false,
+     "center": [
+      15.0,
+      15.0
+     ],
+     "radius": 3.0000000000000004,
+     "points": {
+      "center": 9
+     }
+    },
+    {
+     "key": "arc:0",
+     "kind": "arc",
+     "construction": false,
+     "center": [
+      4.0,
+      4.0
+     ],
+     "start": [
+      0.0,
+      4.000000000000004
+     ],
+     "end": [
+      4.000000000000002,
+      0.0
+     ],
+     "points": {
+      "center": 10,
+      "start": 8,
+      "end": 1
+     }
+    },
+    {
+     "key": "arc:1",
+     "kind": "arc",
+     "construction": false,
+     "center": [
+      76.0,
+      4.000000000000004
+     ],
+     "start": [
+      76.0,
+      0.0
+     ],
+     "end": [
+      80.0,
+      4.000000000000002
+     ],
+     "points": {
+      "center": 11,
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "arc:2",
+     "kind": "arc",
+     "construction": false,
+     "center": [
+      75.99999999999999,
+      45.999999999999986
+     ],
+     "start": [
+      80.0,
+      46.0
+     ],
+     "end": [
+      76.0,
+      50.0
+     ],
+     "points": {
+      "center": 12,
+      "start": 4,
+      "end": 5
+     }
+    },
+    {
+     "key": "arc:3",
+     "kind": "arc",
+     "construction": false,
+     "center": [
+      4.000000000000005,
+      45.999999999999986
+     ],
+     "start": [
+      4.0000000000000036,
+      50.0
+     ],
+     "end": [
+      -6.661338147750939e-15,
+      46.0
+     ],
+     "points": {
+      "center": 13,
+      "start": 6,
+      "end": 7
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": [
+    {
+     "type": "diameter",
+     "entities": [
+      {
+       "curve": "circle:0"
+      }
+     ],
+     "value": {
+      "v": 6.000000000000001,
+      "expr": "HoleDia",
+      "kind": "length"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Extrude2",
+   "type": "extrude",
+   "sketch": "Hole",
+   "profiles": [
+    {
+     "curves": [
+      "circle:0"
+     ]
+    }
+   ],
+   "operation": "cut",
+   "direction": "negative",
+   "through_all": true,
+   "new_bodies": [
+    "Plate"
+   ]
+  }
+ ],
+ "bodies": [
+  {
+   "name": "Plate",
+   "volume_mm3": 39579.91148575127,
+   "area_mm2": 10635.80526865283
+  }
+ ],
+ "warnings": []
+}

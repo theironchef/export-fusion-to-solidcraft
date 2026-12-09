@@ -62,6 +62,23 @@ def test_replay():
     assert all(r["ok"] for r in validate.compare(report["expected_bodies"], result["measure"]))
 
 
+def test_replay_fusion_exports():
+    """Models that lib/extract.py read out of designs built in Fusion (tests/fusion/build_*.py)."""
+    cli = os.environ.get("SOLIDCRAFT_CLI")
+    if not cli:
+        print("  (SOLIDCRAFT_CLI not set: replay skipped)")
+        return
+    for name in ("fusion-plate", "fusion-flange", "fusion-tray"):
+        with open(os.path.join(HERE, "fixtures", name + ".model.json"), encoding="utf-8") as f:
+            model = json.load(f)
+        script, report = emit.emit(model)
+        assert report["notes"] == [], (name, report["notes"])
+        result = validate.replay(cli, script, report["relation_steps"])
+        assert result["error"] is None and result["dropped"] == [], (name, result)
+        rows = validate.compare(report["expected_bodies"], result["measure"])
+        assert rows and all(r["ok"] for r in rows), (name, rows)
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
