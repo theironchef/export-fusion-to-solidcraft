@@ -11,6 +11,20 @@ and parameters you can change, not a dumb solid.
 Fusion, and SolidCraft rebuilds every body of each to Fusion's volume, surface
 area and centre of mass. It has not been tried on a real, hand-made design.
 
+## Pictures
+
+Each row is one test design: on the left Fusion's own view of what it built,
+on the right SolidCraft's picture of the part it rebuilt from the exported
+script (`solidcraft-cli snapshot`). Every body in these matches Fusion's
+volume, surface area and centre of mass.
+
+| | Fusion | SolidCraft, from the exported script |
+|---|---|---|
+| Tray: arcs, shell, pattern, mirror, combine cut | ![Tray in Fusion](docs/img/tray-fusion.png) | ![Tray rebuilt in SolidCraft](docs/img/tray-solidcraft.png) |
+| Holes, chamfers and a quarter-turn revolve | ![Holes in Fusion](docs/img/holes-fusion.png) | ![Holes rebuilt in SolidCraft](docs/img/holes-solidcraft.png) |
+| Constrained sketch, ellipse and closed spline | ![Sketch design in Fusion](docs/img/sketch-fusion.png) | ![Sketch design rebuilt in SolidCraft](docs/img/sketch-solidcraft.png) |
+| Patterns and mirrors of features and bodies | ![Copies in Fusion](docs/img/copies-fusion.png) | ![Copies rebuilt in SolidCraft](docs/img/copies-solidcraft.png) |
+
 ## What works and what does not
 
 There are three stages:
