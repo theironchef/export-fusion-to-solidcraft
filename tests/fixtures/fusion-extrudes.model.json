@@ -1,0 +1,517 @@
+{
+ "source": {
+  "design": "Untitled",
+  "fusion": "2707.1.23"
+ },
+ "parameters": [
+  {
+   "name": "Up",
+   "expression": "10 mm",
+   "unit": "mm",
+   "value": 10.0,
+   "comment": ""
+  },
+  {
+   "name": "Down",
+   "expression": "4 mm",
+   "unit": "mm",
+   "value": 4.0,
+   "comment": ""
+  }
+ ],
+ "timeline": [
+  {
+   "type": "sketch",
+   "name": "Base",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      0.0
+     ],
+     "end": [
+      60.0,
+      0.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      60.0,
+      0.0
+     ],
+     "end": [
+      60.0,
+      40.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      60.0,
+      40.0
+     ],
+     "end": [
+      0.0,
+      40.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      40.0
+     ],
+     "end": [
+      0.0,
+      0.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude1",
+   "type": "extrude",
+   "sketch": "Base",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:0",
+      "line:1",
+      "line:2"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 10.0,
+    "expr": "Up",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "distance2": {
+    "v": 4.0,
+    "expr": "Down",
+    "kind": "length"
+   },
+   "new_bodies": [
+    "Base"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Bar",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "circle:0",
+     "kind": "circle",
+     "construction": false,
+     "center": [
+      30.0,
+      -3.0
+     ],
+     "radius": 2.5,
+     "points": {
+      "center": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude2",
+   "type": "extrude",
+   "sketch": "Bar",
+   "profiles": [
+    {
+     "curves": [
+      "circle:0"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "symmetric",
+   "distance": {
+    "v": 30.0,
+    "expr": "30 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Bar"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Boss",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      10.0,
+      10.0
+     ],
+     "end": [
+      30.0,
+      10.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      30.0,
+      10.0
+     ],
+     "end": [
+      30.0,
+      30.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      30.0,
+      30.0
+     ],
+     "end": [
+      10.0,
+      30.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      10.0,
+      30.0
+     ],
+     "end": [
+      10.0,
+      10.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude3",
+   "type": "extrude",
+   "sketch": "Boss",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:0",
+      "line:1",
+      "line:2"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 8.0,
+    "expr": "8 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": -10.0,
+    "expr": "-10 deg",
+    "kind": "angle"
+   },
+   "start_offset": {
+    "v": 10.0,
+    "expr": "Up",
+    "kind": "length"
+   },
+   "new_bodies": [
+    "Boss"
+   ]
+  },
+  {
+   "name": "Combine1",
+   "type": "combine",
+   "target": "Base",
+   "tools": [
+    "Boss"
+   ],
+   "operation": "join",
+   "keep_tools": false,
+   "new_bodies": [
+    "Base"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Clip",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      20.0,
+      -10.0
+     ],
+     "end": [
+      40.0,
+      -10.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      40.0,
+      -10.0
+     ],
+     "end": [
+      40.0,
+      10.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      40.0,
+      10.0
+     ],
+     "end": [
+      20.0,
+      10.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      20.0,
+      10.0
+     ],
+     "end": [
+      20.0,
+      -10.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude4",
+   "type": "extrude",
+   "sketch": "Clip",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:0",
+      "line:1",
+      "line:2"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "symmetric",
+   "distance": {
+    "v": 12.000000000000002,
+    "expr": "(6 mm) * 2",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Clip"
+   ]
+  },
+  {
+   "name": "Combine2",
+   "type": "combine",
+   "target": "Bar",
+   "tools": [
+    "Clip"
+   ],
+   "operation": "intersect",
+   "keep_tools": true,
+   "new_bodies": [
+    "Bar",
+    "Clip"
+   ]
+  }
+ ],
+ "bodies": [
+  {
+   "name": "Base",
+   "volume_mm3": 36369.82785806951,
+   "area_mm2": 8099.1470524068145
+  },
+  {
+   "name": "Bar",
+   "volume_mm3": 392.69908169874094,
+   "area_mm2": 353.4291735288517
+  },
+  {
+   "name": "Clip",
+   "volume_mm3": 4800.000000000001,
+   "area_mm2": 1760.0000000000002
+  }
+ ],
+ "warnings": []
+}

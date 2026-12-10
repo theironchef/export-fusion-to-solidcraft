@@ -1,0 +1,716 @@
+{
+ "source": {
+  "design": "Untitled",
+  "fusion": "2707.1.23"
+ },
+ "parameters": [],
+ "timeline": [
+  {
+   "type": "sketch",
+   "name": "Plate",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      0.0
+     ],
+     "end": [
+      100.0,
+      0.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      100.0,
+      0.0
+     ],
+     "end": [
+      100.0,
+      60.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      100.0,
+      60.0
+     ],
+     "end": [
+      0.0,
+      60.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      60.0
+     ],
+     "end": [
+      0.0,
+      0.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude1",
+   "type": "extrude",
+   "sketch": "Plate",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:0",
+      "line:1",
+      "line:2"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 5.0,
+    "expr": "5 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Plate"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Pocket",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      10.0,
+      10.0
+     ],
+     "end": [
+      25.0,
+      10.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      25.0,
+      10.0
+     ],
+     "end": [
+      25.0,
+      20.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      25.0,
+      20.0
+     ],
+     "end": [
+      10.0,
+      20.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      10.0,
+      20.0
+     ],
+     "end": [
+      10.0,
+      10.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude2",
+   "type": "extrude",
+   "sketch": "Pocket",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:0",
+      "line:1",
+      "line:2"
+     ]
+    }
+   ],
+   "operation": "cut",
+   "direction": "positive",
+   "distance": {
+    "v": 2.0,
+    "expr": "2 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "start_offset": {
+    "v": 3.0000000000000004,
+    "expr": "3 mm",
+    "kind": "length"
+   },
+   "new_bodies": [
+    "Plate"
+   ]
+  },
+  {
+   "name": "R-Pattern1",
+   "type": "pattern_rectangular",
+   "features": [
+    "Extrude2"
+   ],
+   "extent": false,
+   "dir1": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "count1": {
+    "v": 3.0,
+    "expr": "3",
+    "kind": "count"
+   },
+   "distance1": {
+    "v": 25.0,
+    "expr": "25 mm",
+    "kind": "length"
+   },
+   "symmetric1": false,
+   "dir2": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "count2": {
+    "v": 2.0,
+    "expr": "2",
+    "kind": "count"
+   },
+   "distance2": {
+    "v": 20.0,
+    "expr": "20 mm",
+    "kind": "length"
+   },
+   "symmetric2": false,
+   "new_bodies": [
+    "Plate"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Peg",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "circle:0",
+     "kind": "circle",
+     "construction": false,
+     "center": [
+      130.0,
+      10.0
+     ],
+     "radius": 4.0000000000000036,
+     "points": {
+      "center": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude3",
+   "type": "extrude",
+   "sketch": "Peg",
+   "profiles": [
+    {
+     "curves": [
+      "circle:0"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 12.000000000000002,
+    "expr": "12 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Peg"
+   ]
+  },
+  {
+   "name": "R-Pattern2",
+   "type": "pattern_rectangular",
+   "bodies": [
+    "Peg"
+   ],
+   "extent": true,
+   "dir1": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "count1": {
+    "v": 2.0,
+    "expr": "2",
+    "kind": "count"
+   },
+   "distance1": {
+    "v": 30.0,
+    "expr": "30 mm",
+    "kind": "length"
+   },
+   "symmetric1": false,
+   "dir2": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "count2": {
+    "v": 2.0,
+    "expr": "2",
+    "kind": "count"
+   },
+   "distance2": {
+    "v": 20.0,
+    "expr": "20 mm",
+    "kind": "length"
+   },
+   "symmetric2": false,
+   "new_bodies": [
+    "Peg (1)",
+    "Peg (2)",
+    "Peg (3)",
+    "Peg"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Fin",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      200.0,
+      -2.0
+     ],
+     "end": [
+      230.0,
+      -2.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      230.0,
+      -2.0
+     ],
+     "end": [
+      230.0,
+      2.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      230.0,
+      2.0
+     ],
+     "end": [
+      200.0,
+      2.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      200.0,
+      2.0
+     ],
+     "end": [
+      200.0,
+      -2.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude4",
+   "type": "extrude",
+   "sketch": "Fin",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:0",
+      "line:1",
+      "line:2"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 7.000000000000001,
+    "expr": "7 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Fin"
+   ]
+  },
+  {
+   "name": "C-Pattern1",
+   "type": "pattern_circular",
+   "bodies": [
+    "Fin"
+   ],
+   "axis": {
+    "kind": "world",
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "count": {
+    "v": 5.0,
+    "expr": "5",
+    "kind": "count"
+   },
+   "angle": {
+    "v": 180.0,
+    "expr": "180 deg",
+    "kind": "angle"
+   },
+   "symmetric": false,
+   "new_bodies": [
+    "Fin (1)",
+    "Fin (2)",
+    "Fin (3)",
+    "Fin (4)",
+    "Fin"
+   ]
+  },
+  {
+   "name": "Mirror1",
+   "type": "mirror",
+   "bodies": [
+    "Plate"
+   ],
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "normal": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "combine": false,
+   "new_bodies": [
+    "Plate (1)",
+    "Plate"
+   ]
+  }
+ ],
+ "bodies": [
+  {
+   "name": "Plate",
+   "volume_mm3": 28200.0,
+   "area_mm2": 14200.0,
+   "center_mm": [
+    50.47872340425532,
+    30.319148936170212,
+    2.404255319148936
+   ]
+  },
+  {
+   "name": "Peg",
+   "volume_mm3": 603.1857894892155,
+   "area_mm2": 402.123859659494,
+   "center_mm": [
+    129.99999999916346,
+    10.000000000000002,
+    6.000000000000001
+   ]
+  },
+  {
+   "name": "Peg (1)",
+   "volume_mm3": 603.185789489215,
+   "area_mm2": 402.123859659494,
+   "center_mm": [
+    159.99999999916346,
+    10.000000000000004,
+    6.000000000000002
+   ]
+  },
+  {
+   "name": "Peg (2)",
+   "volume_mm3": 603.1857894892156,
+   "area_mm2": 402.123859659494,
+   "center_mm": [
+    129.99999999916344,
+    30.000000000000004,
+    6.0
+   ]
+  },
+  {
+   "name": "Peg (3)",
+   "volume_mm3": 603.1857894892153,
+   "area_mm2": 402.123859659494,
+   "center_mm": [
+    159.99999999916346,
+    30.0,
+    6.000000000000002
+   ]
+  },
+  {
+   "name": "Fin",
+   "volume_mm3": 840.0000000000002,
+   "area_mm2": 716.0000000000001,
+   "center_mm": [
+    215.00000000000003,
+    0.0,
+    3.500000000000001
+   ]
+  },
+  {
+   "name": "Fin (1)",
+   "volume_mm3": 839.9999999999986,
+   "area_mm2": 715.9999999999994,
+   "center_mm": [
+    152.02795795510772,
+    152.02795795510772,
+    3.5000000000000013
+   ]
+  },
+  {
+   "name": "Fin (2)",
+   "volume_mm3": 840.0000000000006,
+   "area_mm2": 716.0000000000001,
+   "center_mm": [
+    1.255609373087974e-14,
+    215.00000000000003,
+    3.5000000000000004
+   ]
+  },
+  {
+   "name": "Fin (3)",
+   "volume_mm3": 839.9999999999986,
+   "area_mm2": 716.0,
+   "center_mm": [
+    -152.02795795510772,
+    152.02795795510772,
+    3.5000000000000004
+   ]
+  },
+  {
+   "name": "Fin (4)",
+   "volume_mm3": 840.0000000000009,
+   "area_mm2": 716.0000000000001,
+   "center_mm": [
+    -214.99999999999997,
+    2.4120916904058435e-14,
+    3.5000000000000004
+   ]
+  },
+  {
+   "name": "Plate (1)",
+   "volume_mm3": 28200.0,
+   "area_mm2": 14200.0,
+   "center_mm": [
+    50.47872340425532,
+    -30.31914893617021,
+    2.404255319148936
+   ]
+  }
+ ],
+ "warnings": []
+}

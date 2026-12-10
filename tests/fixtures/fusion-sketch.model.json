@@ -1,0 +1,891 @@
+{
+ "source": {
+  "design": "Untitled",
+  "fusion": "2707.1.23"
+ },
+ "parameters": [],
+ "timeline": [
+  {
+   "type": "sketch",
+   "name": "Plate",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      0.0
+     ],
+     "end": [
+      80.0,
+      0.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      80.0,
+      0.0
+     ],
+     "end": [
+      80.0,
+      40.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      70.0,
+      50.0
+     ],
+     "end": [
+      0.0,
+      50.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 5
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      50.0
+     ],
+     "end": [
+      0.0,
+      0.0
+     ],
+     "points": {
+      "start": 5,
+      "end": 1
+     }
+    },
+    {
+     "key": "line:4",
+     "kind": "line",
+     "construction": true,
+     "start": [
+      40.0,
+      0.0
+     ],
+     "end": [
+      40.0,
+      50.0
+     ],
+     "points": {
+      "start": 6,
+      "end": 7
+     }
+    },
+    {
+     "key": "line:5",
+     "kind": "line",
+     "construction": true,
+     "start": [
+      0.0,
+      0.0
+     ],
+     "end": [
+      30.0,
+      18.0
+     ],
+     "points": {
+      "start": 8,
+      "end": 9
+     }
+    },
+    {
+     "key": "line:6",
+     "kind": "line",
+     "construction": true,
+     "start": [
+      89.97501560549921,
+      50.0
+     ],
+     "end": [
+      110.0,
+      50.0
+     ],
+     "points": {
+      "start": 10,
+      "end": 11
+     }
+    },
+    {
+     "key": "circle:0",
+     "kind": "circle",
+     "construction": false,
+     "center": [
+      20.0,
+      20.0
+     ],
+     "radius": 5.0,
+     "points": {
+      "center": 12
+     }
+    },
+    {
+     "key": "circle:1",
+     "kind": "circle",
+     "construction": false,
+     "center": [
+      60.0,
+      20.0
+     ],
+     "radius": 5.0,
+     "points": {
+      "center": 13
+     }
+    },
+    {
+     "key": "circle:2",
+     "kind": "circle",
+     "construction": true,
+     "center": [
+      20.0,
+      20.0
+     ],
+     "radius": 9.0,
+     "points": {
+      "center": 14
+     }
+    },
+    {
+     "key": "arc:0",
+     "kind": "arc",
+     "construction": false,
+     "center": [
+      70.00000000000001,
+      40.000000000000014
+     ],
+     "start": [
+      80.0,
+      40.0
+     ],
+     "end": [
+      70.0,
+      50.0
+     ],
+     "points": {
+      "center": 15,
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "point:16",
+     "kind": "point",
+     "at": [
+      40.0,
+      25.0
+     ],
+     "token": 16
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 1
+     },
+     "b": {
+      "point": 0
+     }
+    },
+    {
+     "kind": "horizontal",
+     "line": "line:0"
+    },
+    {
+     "kind": "perpendicular",
+     "a": {
+      "curve": "line:0"
+     },
+     "b": {
+      "curve": "line:1"
+     }
+    },
+    {
+     "kind": "parallel",
+     "a": {
+      "curve": "line:0"
+     },
+     "b": {
+      "curve": "line:2"
+     }
+    },
+    {
+     "kind": "parallel",
+     "a": {
+      "curve": "line:3"
+     },
+     "b": {
+      "curve": "line:1"
+     }
+    },
+    {
+     "kind": "tangent",
+     "a": {
+      "curve": "line:1"
+     },
+     "b": {
+      "curve": "arc:0"
+     }
+    },
+    {
+     "kind": "tangent",
+     "a": {
+      "curve": "line:2"
+     },
+     "b": {
+      "curve": "arc:0"
+     }
+    },
+    {
+     "kind": "midpoint",
+     "point": 6,
+     "line": "line:0"
+    },
+    {
+     "kind": "perpendicular",
+     "a": {
+      "curve": "line:4"
+     },
+     "b": {
+      "curve": "line:0"
+     }
+    },
+    {
+     "kind": "equal",
+     "a": {
+      "curve": "circle:0"
+     },
+     "b": {
+      "curve": "circle:1"
+     }
+    },
+    {
+     "kind": "symmetry",
+     "a": {
+      "point": 12
+     },
+     "b": {
+      "point": 13
+     },
+     "line": "line:4"
+    },
+    {
+     "kind": "concentric",
+     "a": {
+      "curve": "circle:2"
+     },
+     "b": {
+      "curve": "circle:0"
+     }
+    },
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 8
+     },
+     "b": {
+      "point": 0
+     }
+    },
+    {
+     "kind": "collinear",
+     "a": {
+      "curve": "line:6"
+     },
+     "b": {
+      "curve": "line:2"
+     }
+    }
+   ],
+   "dimensions": [
+    {
+     "type": "horizontal",
+     "entities": [
+      {
+       "point": 1
+      },
+      {
+       "point": 2
+      }
+     ],
+     "value": {
+      "v": 80.0,
+      "expr": "80.00 mm",
+      "kind": "length"
+     }
+    },
+    {
+     "type": "distance",
+     "entities": [
+      {
+       "curve": "line:0"
+      },
+      {
+       "curve": "line:2"
+      }
+     ],
+     "value": {
+      "v": 50.0,
+      "expr": "50.00 mm",
+      "kind": "length"
+     }
+    },
+    {
+     "type": "radius",
+     "entities": [
+      {
+       "curve": "arc:0"
+      }
+     ],
+     "value": {
+      "v": 10.0,
+      "expr": "10.00 mm",
+      "kind": "length"
+     }
+    },
+    {
+     "type": "diameter",
+     "entities": [
+      {
+       "curve": "circle:0"
+      }
+     ],
+     "value": {
+      "v": 10.0,
+      "expr": "10.00 mm",
+      "kind": "length"
+     }
+    },
+    {
+     "type": "angle",
+     "entities": [
+      {
+       "curve": "line:0"
+      },
+      {
+       "curve": "line:5"
+      }
+     ],
+     "value": {
+      "v": 30.963756532099996,
+      "expr": "30.9637565321 deg",
+      "kind": "angle"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Extrude1",
+   "type": "extrude",
+   "sketch": "Plate",
+   "profiles": [
+    {
+     "curves": [
+      "arc:0",
+      "line:2",
+      "line:3",
+      "line:0",
+      "line:1"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 6.000000000000001,
+    "expr": "6 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Plate"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Oval",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": true,
+     "start": [
+      115.0,
+      10.0
+     ],
+     "end": [
+      165.0,
+      30.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": true,
+     "start": [
+      136.0,
+      30.0
+     ],
+     "end": [
+      144.0,
+      9.999999999999998
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "ellipse:0",
+     "kind": "ellipse",
+     "construction": false,
+     "center": [
+      140.0,
+      20.0
+     ],
+     "major_end": [
+      165.0,
+      29.999999999999996
+     ],
+     "minor_radius": 10.77032961426901
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 1
+     },
+     "b": {
+      "curve": "ellipse:0"
+     }
+    },
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 2
+     },
+     "b": {
+      "curve": "ellipse:0"
+     }
+    },
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 3
+     },
+     "b": {
+      "curve": "ellipse:0"
+     }
+    },
+    {
+     "kind": "coincident",
+     "a": {
+      "point": 4
+     },
+     "b": {
+      "curve": "ellipse:0"
+     }
+    }
+   ],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude2",
+   "type": "extrude",
+   "sketch": "Oval",
+   "profiles": [
+    {
+     "curves": [
+      "ellipse:0"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 4.0,
+    "expr": "4 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Oval"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Blob",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "spline:0",
+     "kind": "spline",
+     "construction": false,
+     "fit_points": [
+      [
+       200.0,
+       0.0
+      ],
+      [
+       230.0,
+       10.0
+      ],
+      [
+       240.0,
+       40.0
+      ],
+      [
+       210.0,
+       50.0
+      ],
+      [
+       190.0,
+       30.0
+      ]
+     ],
+     "closed": true,
+     "nurbs": {
+      "degree": 5,
+      "knots": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.04,
+       0.08,
+       0.12,
+       0.16,
+       0.2,
+       0.24000000000000002,
+       0.28,
+       0.32,
+       0.36,
+       0.39999999999999997,
+       0.43999999999999995,
+       0.4799999999999999,
+       0.5199999999999999,
+       0.5599999999999999,
+       0.6,
+       0.64,
+       0.68,
+       0.7200000000000001,
+       0.7600000000000001,
+       0.8000000000000002,
+       0.8400000000000002,
+       0.8800000000000002,
+       0.9200000000000003,
+       0.9600000000000003,
+       1.0
+      ],
+      "points": [
+       [
+        200.0,
+        0.0
+       ],
+       [
+        200.9635845354868,
+        -0.556092549380179
+       ],
+       [
+        202.98143144976984,
+        -1.4685695256530782
+       ],
+       [
+        206.26025547956598,
+        -2.21732215225512
+       ],
+       [
+        211.0421540973786,
+        -1.948823258978321
+       ],
+       [
+        217.4082420508557,
+        0.34739828449044935
+       ],
+       [
+        223.81812360172609,
+        4.296886956627473
+       ],
+       [
+        229.885729927505,
+        9.495858306836078
+       ],
+       [
+        235.19335719091288,
+        15.502032675551114
+       ],
+       [
+        239.29863322161515,
+        21.894105372606806
+       ],
+       [
+        241.79073537279535,
+        28.28240287650347
+       ],
+       [
+        242.34880492335893,
+        34.31697123052039
+       ],
+       [
+        240.80290799391307,
+        39.69725738202776
+       ],
+       [
+        237.19187563601295,
+        44.18104957195059
+       ],
+       [
+        231.83712145100472,
+        47.596457318821585
+       ],
+       [
+        225.26012012484085,
+        49.82959964569794
+       ],
+       [
+        218.08533236135457,
+        50.81071707041012
+       ],
+       [
+        210.9480913864796,
+        50.50109813402364
+       ],
+       [
+        204.40612574925098,
+        48.88231393641586
+       ],
+       [
+        198.83601973113028,
+        45.940819971841776
+       ],
+       [
+        194.45618570031414,
+        41.69775004751748
+       ],
+       [
+        191.37190334438924,
+        36.248023670467795
+       ],
+       [
+        189.6105398005506,
+        29.796524956361317
+       ],
+       [
+        189.16008072338815,
+        22.69925684953781
+       ],
+       [
+        190.00301316252626,
+        15.498502407906315
+       ],
+       [
+        192.10346124670596,
+        8.82571988954367
+       ],
+       [
+        194.73720079681217,
+        4.414111499617223
+       ],
+       [
+        197.19992423684903,
+        1.8679857706279863
+       ],
+       [
+        199.03641546451325,
+        0.5560925493801748
+       ],
+       [
+        200.0,
+        0.0
+       ]
+      ],
+      "weights": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "periodic": true
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude3",
+   "type": "extrude",
+   "sketch": "Blob",
+   "profiles": [
+    {
+     "curves": [
+      "spline:0"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 3.0000000000000004,
+    "expr": "3 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Blob"
+   ]
+  }
+ ],
+ "bodies": [
+  {
+   "name": "Plate",
+   "volume_mm3": 22928.761101961496,
+   "area_mm2": 9554.15926535898,
+   "center_mm": [
+    39.78791557739582,
+    25.07767416839672,
+    3.0000000000000004
+   ]
+  },
+  {
+   "name": "Oval",
+   "volume_mm3": 3644.247478164274,
+   "area_mm2": 2317.8413534125466,
+   "center_mm": [
+    140.00000000147475,
+    20.00000000360579,
+    1.9999999999999998
+   ]
+  },
+  {
+   "name": "Blob",
+   "volume_mm3": 6307.362461805826,
+   "area_mm2": 4699.445409972706,
+   "center_mm": [
+    214.29958000741877,
+    25.7004373185828,
+    1.5000000000000002
+   ]
+  }
+ ],
+ "warnings": []
+}

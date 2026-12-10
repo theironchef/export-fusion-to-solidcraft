@@ -46,6 +46,36 @@ def _close(a, b, tol=1e-9):
     return all(abs(x - y) <= tol for x, y in zip(a, b))
 
 
+def _clamped_nurbs(nurbs):
+    """Parameters for sketch.spline.control_knots, or None when the curve is not one that command takes.
+
+    Fusion leaves out end knots (a closed fitted spline of degree 5 with 30 control points comes with 30
+    knots, where a clamped vector has 36), so the vector is rebuilt: the interior knots as given, and each
+    end repeated degree + 1 times."""
+    if not nurbs:
+        return None
+    degree, knots, points = nurbs.get("degree"), nurbs.get("knots") or [], nurbs.get("points") or []
+    weights = nurbs.get("weights")
+    if weights and all(abs(w - weights[0]) <= 1e-12 * abs(weights[0]) for w in weights):
+        weights = None  # every weight equal: a polynomial curve
+    if not degree or degree < 1 or degree > 9 or len(points) < degree + 1 or not knots:
+        return None
+    if weights and degree != 2:
+        return None
+    lo, hi = knots[0], knots[-1]
+    span = hi - lo
+    if span <= 0:
+        return None
+    interior = [k for k in knots if lo + 1e-12 * span < k < hi - 1e-12 * span]
+    if len(interior) + degree + 1 != len(points):
+        return None
+    out = {"degree": degree, "knots": [lo] * (degree + 1) + interior + [hi] * (degree + 1),
+           "points": [_pt(p) for p in points]}
+    if weights:
+        out["weights"] = weights
+    return out
+
+
 class Emitter:
     def __init__(self, model, sketch_relations=True):
         self.model = model
@@ -184,8 +214,19 @@ class Emitter:
                 if construction:
                     self.add("sketch.construction", {"curves": [cid], "value": True})
             elif kind == "spline":
-                self.add("sketch.spline.fit_point", {"points": [_pt(p) for p in ent["fit_points"]],
-                                                     "periodic": True if ent.get("closed") else None})
+                exact = _clamped_nurbs(ent.get("nurbs"))
+                if exact:
+                    self.add("sketch.spline.control_knots", exact)
+                elif ent.get("fit_points"):
+                    self.add("sketch.spline.fit_point", {"points": [_pt(p) for p in ent["fit_points"]],
+                                                         "periodic": True if ent.get("closed") else None})
+                    self.note(name, "a spline is exported by its fit points: SolidCraft fits them its own way, "
+                                    "so its shape may differ slightly")
+                else:
+                    self.note(name, "a spline could not be exported")
+                    del ids[ent["key"]]
+                    counts[kind] -= 1
+                    continue
                 if construction:
                     self.add("sketch.construction", {"curves": [cid], "value": True})
             for role in ("start", "end", "center"):

@@ -83,9 +83,14 @@ class SketchIndex:
                            ("spline", curves.sketchFittedSplines)):
             for i in range(coll.count):
                 self.curves.append(("%s:%d" % (kind, i), kind, coll.item(i)))
+        try:
+            coll = curves.sketchControlPointSplines
+            for i in range(coll.count):
+                self.curves.append(("cpspline:%d" % i, "spline", coll.item(i)))
+        except Exception:
+            pass
         self.other = 0
-        for coll in (curves.sketchEllipticalArcs, curves.sketchConicCurves,
-                     curves.sketchControlPointSplines, curves.sketchFixedSplines):
+        for coll in (curves.sketchEllipticalArcs, curves.sketchConicCurves, curves.sketchFixedSplines):
             try:
                 self.other += coll.count
             except Exception:
@@ -153,15 +158,26 @@ class Extractor:
                     e["major_end"] = [(c.x + axis.x / n * r) * CM, (c.y + axis.y / n * r) * CM]
                     e["minor_radius"] = ent.minorAxisRadius * CM
                 elif kind == "spline":
-                    pts = ent.fitPoints
-                    e["fit_points"] = [_p2(pts.item(i).geometry) for i in range(pts.count)]
-                    e["closed"] = bool(ent.isClosed)
+                    try:
+                        pts = ent.fitPoints
+                        e["fit_points"] = [_p2(pts.item(i).geometry) for i in range(pts.count)]
+                        e["closed"] = bool(ent.isClosed)
+                    except Exception:
+                        pass  # a control-point spline has no fit points
+                    # The curve itself. The two programs fit a spline through points differently,
+                    # so the exact curve is what reproduces the shape.
+                    ok, cps, degree, knots, rational, weights, periodic = ent.geometry.getData()
+                    if ok:
+                        e["nurbs"] = {"degree": int(degree), "knots": [float(k) for k in knots],
+                                      "points": [_p2(c) for c in cps],
+                                      "weights": [float(w) for w in weights] if rational else None,
+                                      "periodic": bool(periodic)}
             except Exception:
                 self.warnings.append("%s: %s could not be read" % (sk.name, key))
                 e = {"key": key, "kind": "unreadable"}
             item["entities"].append(e)
         if index.other:
-            item["entities"].append({"key": "other", "kind": "elliptical arc, conic or control-point spline (%d)" % index.other})
+            item["entities"].append({"key": "other", "kind": "elliptical arc, conic or fixed spline (%d)" % index.other})
         pts = sk.sketchPoints
         for i in range(pts.count):
             p = pts.item(i)
@@ -673,8 +689,13 @@ class Extractor:
             for j in range(bodies.count):
                 b = bodies.item(j)
                 if b.isSolid:
-                    model["bodies"].append({"name": b.name, "volume_mm3": b.volume * 1000.0,
-                                            "area_mm2": b.area * 100.0})
+                    row = {"name": b.name, "volume_mm3": b.volume * 1000.0, "area_mm2": b.area * 100.0}
+                    try:
+                        c = b.physicalProperties.centerOfMass
+                        row["center_mm"] = [c.x * 10.0, c.y * 10.0, c.z * 10.0]
+                    except Exception:
+                        pass
+                    model["bodies"].append(row)
         occs = design.rootComponent.allOccurrences
         for i in range(occs.count):
             if not occs.item(i).transform2.isEqualTo(adsk.core.Matrix3D.create()):

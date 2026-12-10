@@ -7,10 +7,9 @@ API and writes a SolidCraft command script (`.json`). Running that script in
 SolidCraft rebuilds the part feature by feature, so the result has a timeline
 and parameters you can change, not a dumb solid.
 
-**Status: first version.** It has exported three small designs out of Fusion
-and each replays in SolidCraft with the same volume. It has not been tried on
-a real, hand-made design, and the add-in's own button and dialog have not been
-clicked: the runs below called the same code through Fusion's script server.
+**Status: first version.** It has exported eight small made-up designs out of
+Fusion, and SolidCraft rebuilds every body of each to Fusion's volume, surface
+area and centre of mass. It has not been tried on a real, hand-made design.
 
 ## What works and what does not
 
@@ -18,46 +17,50 @@ There are three stages:
 
 1. **Reading the design in Fusion** (`lib/extract.py`).
 2. **Writing the SolidCraft script** (`lib/emit.py`).
-3. **Replaying the script** with `solidcraft-cli` and comparing each body's
-   volume with Fusion's (`lib/validate.py`).
+3. **Replaying the script** with `solidcraft-cli` and comparing each body
+   with Fusion's (`lib/validate.py`): volume, surface area and centre of mass,
+   each within 1e-4 relative. The centre catches a chamfer, a part turn or a
+   pattern made the other way round, which keeps the volume.
 
 "Proven" below means all three stages ran on a design built in Fusion 2707.1.23
-(`tests/fusion/build_*.py`) and SolidCraft 0.59.0 rebuilt every body to
-Fusion's volume within 1e-9 relative. What Fusion's reader produced is kept in
-`tests/fixtures/fusion-*.model.json`, so stages 2 and 3 are retested by
-`tests/test_emit.py` without Fusion.
+(`tests/fusion/build_*.py`) and SolidCraft 0.59.0 rebuilt every body to match.
+What Fusion's reader produced is kept in `tests/fixtures/fusion-*.model.json`,
+so stages 2 and 3 are retested by `tests/test_emit.py` without Fusion.
 
 | Fusion | SolidCraft | State |
 |---|---|---|
 | User parameters, with their expressions | `parameters.add` | proven |
-| Sketch lines, circles and arcs, on a base plane and on a body's face | `sketch.*` | proven |
-| Constraints: horizontal, vertical, coincident | `sketch.constraint.*` | proven |
-| Dimensions: horizontal and vertical distance, diameter | `sketch.dimension` | proven |
-| Extrude by a distance: new body, cut, through all, from an offset start | `solid.extrude` | proven |
-| Revolve, full turn | `solid.revolve` | proven |
+| Sketch lines, circles, arcs, ellipses, points and construction geometry, on a base plane and on a body's face | `sketch.*` | proven |
+| Fit-point and control-point splines, open and closed, as their exact curve | `sketch.spline.control_knots` | proven |
+| Constraints: horizontal, vertical, coincident, parallel, perpendicular, tangent, equal, concentric, midpoint, collinear, symmetry | `sketch.constraint.*` | proven |
+| Dimensions: horizontal and vertical distance, offset, diameter, radius, angle | `sketch.dimension` | proven |
+| Extrude by a distance: new body, cut, through all, two sides, symmetric, taper, from an offset start | `solid.extrude` | proven |
+| Revolve: full turn about a base axis, part turn about a sketch line | `solid.revolve` | proven |
 | Fillet, constant radius | `solid.fillet` | proven |
-| Chamfer, equal distance | `solid.chamfer` | proven |
+| Chamfer: equal distance, two distances, distance and angle | `solid.chamfer` | proven |
 | Shell, one face removed, inside thickness | `solid.shell` | proven |
-| Hole, simple, through all | `solid.hole` | proven |
-| Circular pattern of a feature | `solid.pattern.*` | proven |
-| Rectangular pattern of a feature, one direction | `solid.pattern.*` | proven |
-| Mirror of features about an offset construction plane | `solid.mirror` | proven |
-| Combine, cut, tool body removed | `solid.combine` | proven |
+| Hole: simple, counterbore, countersink; to a depth with a tip angle, and through all | `solid.hole` | proven |
+| Circular pattern of a feature and of a body, full and part turn | `solid.pattern.*` | proven |
+| Rectangular pattern of a feature and of a body, one and two directions, by spacing and by extent | `solid.pattern.*` | proven |
+| Mirror of features and of a body | `solid.mirror` | proven |
+| Combine: join, cut, intersect; tool body removed or kept | `solid.combine` | proven |
+| The add-in loads in Fusion, its button is on Utilities > Add-Ins and its dialog opens | | proven |
+| The dialog's OK, the file-save step and the result message (`FusionToSolidCraft.py`) | | written, **never run** |
 | A feature that is not supported is named in the report | report | tested with a made-up model only |
-| Constraints: parallel, perpendicular, tangent, equal, concentric, midpoint, collinear, symmetry | `sketch.constraint.*` | written, **never run** |
-| Dimensions: offset, radius, angle | `sketch.dimension` | written, **never run** |
-| Sketch ellipses, fit-point splines, points, construction geometry | `sketch.*` | written, **never run** |
-| Extrude: two sides, symmetric, taper | `solid.extrude` | written, **never run** |
-| Revolve by a part turn | `solid.revolve` | written, **never run** |
-| Chamfer with two distances or distance and angle | `solid.chamfer` | written, **never run** |
-| Combine join and intersect; keeping the tool body | `solid.combine` | written, **never run** |
-| Hole to a depth, counterbore, countersink | `solid.hole` | written, **never run** |
-| Patterns and mirrors of bodies; two-direction patterns | `solid.pattern.*`, `solid.mirror` | written, **never run** |
-| The add-in's button, dialog and file writing (`FusionToSolidCraft.py`) | | written, **never run** |
 
-"Written, never run" means the code exists and nothing has exercised it.
-Expect mistakes there: the first run in Fusion found one (a through-all hole
-was reported as unsupported), now fixed.
+Each "proven" row is proven for the one or two cases its test design holds,
+not for every variation: a fillet on a spline edge or a hole on a slanted face
+has not been tried.
+
+What the runs in Fusion found and fixed:
+
+- A through-all hole was reported as unsupported.
+- A closed fit-point spline came out 0.65% off in volume, because the two
+  programs fit a curve through points differently. Splines are now exported as
+  their exact curve (control points and knots), so they match; in SolidCraft
+  they are then control-point splines, not fit-point ones.
+- The two programs number a pattern's copies differently, so the check now
+  pairs bodies by shape, not by name.
 
 ### Changing a parameter after export
 
@@ -76,7 +79,7 @@ may then fail.
 - Sheet metal, surfaces
 - To Object extents, extrudes of a face
 - Variable-radius fillets
-- Elliptical arcs, conics, control-point splines
+- Elliptical arcs, conics, fixed splines
 - Assemblies and joints: a component that is moved or turned is exported where
   it was modelled
 

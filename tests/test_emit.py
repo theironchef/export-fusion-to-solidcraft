@@ -68,11 +68,14 @@ def test_replay_fusion_exports():
     if not cli:
         print("  (SOLIDCRAFT_CLI not set: replay skipped)")
         return
-    for name in ("fusion-plate", "fusion-flange", "fusion-tray"):
+    # A part turn is noted for the reader to check; these fixtures carry Fusion's centre of mass,
+    # so compare() has checked it.
+    for name in ("fusion-plate", "fusion-flange", "fusion-tray", "fusion-extrudes", "fusion-holes",
+                 "fusion-copies", "fusion-sketch", "fusion-splines"):
         with open(os.path.join(HERE, "fixtures", name + ".model.json"), encoding="utf-8") as f:
             model = json.load(f)
         script, report = emit.emit(model)
-        assert report["notes"] == [], (name, report["notes"])
+        assert all("part" in n["note"] and "turn" in n["note"] for n in report["notes"]), (name, report["notes"])
         result = validate.replay(cli, script, report["relation_steps"])
         assert result["error"] is None and result["dropped"] == [], (name, result)
         rows = validate.compare(report["expected_bodies"], result["measure"])

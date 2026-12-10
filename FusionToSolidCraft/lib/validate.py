@@ -63,20 +63,56 @@ def replay(cli, script, relation_steps, timeout=600, max_drops=200):
         del origin[index]
 
 
+def _differences(body, pick, rel_tol):
+    """What disagrees between Fusion's body and SolidCraft's: {} when they match."""
+    out = {}
+    vol = pick.get("volume_mm3")
+    if vol is None or abs(vol - body["volume_mm3"]) > rel_tol * max(abs(body["volume_mm3"]), 1e-9):
+        out["volume"] = True
+    if body.get("area_mm2") and pick.get("area_mm2") is not None:
+        if abs(pick["area_mm2"] - body["area_mm2"]) > rel_tol * body["area_mm2"]:
+            out["area_mm2"] = [body["area_mm2"], pick["area_mm2"]]
+    if body.get("center_mm") and pick.get("center_of_mass"):
+        size = max(abs(body["volume_mm3"]), 1e-9) ** (1.0 / 3.0)
+        off = max(abs(a - c) for a, c in zip(body["center_mm"], pick["center_of_mass"]))
+        if off > rel_tol * max(size, 1.0):
+            out["center_mm"] = [body["center_mm"], pick["center_of_mass"]]
+    return out
+
+
 def compare(expected_bodies, measure, rel_tol=1e-4):
-    """Pairs Fusion's bodies with SolidCraft's by name, else by volume, and
-    returns rows {name, fusion_mm3, solidcraft_mm3, ok}."""
+    """Pairs each of Fusion's bodies with one of SolidCraft's and returns rows
+    {name, fusion_mm3, solidcraft_mm3, ok, ...}. A body is ok when its volume
+    agrees and, where Fusion's were recorded, its surface area and its centre
+    of mass agree too: a chamfer or a part turn made the other way round keeps
+    the volume and moves the centre.
+
+    A pair is the body of the same name if that one matches, else any body
+    that matches (the two programs number a pattern's copies differently; the
+    row then carries solidcraft_name), else the same name or the nearest volume."""
     got = list((measure or {}).get("bodies", []))
     rows = []
     for body in expected_bodies:
-        pick = next((g for g in got if g.get("name") == body["name"]), None)
+        same = next((g for g in got if g.get("name") == body["name"]), None)
+        pick = same if same is not None and not _differences(body, same, rel_tol) else None
+        if pick is None:
+            pick = next((g for g in got if not _differences(body, g, rel_tol)), None)
+        if pick is None:
+            pick = same
         if pick is None and got:
             pick = min(got, key=lambda g: abs(g.get("volume_mm3", 0) - body["volume_mm3"]))
-        if pick is not None:
+        row = {"name": body["name"], "fusion_mm3": body["volume_mm3"],
+               "solidcraft_mm3": pick.get("volume_mm3") if pick else None}
+        if pick is None:
+            row["ok"] = False
+        else:
             got.remove(pick)
-        vol = pick.get("volume_mm3") if pick else None
-        ok = vol is not None and abs(vol - body["volume_mm3"]) <= rel_tol * max(abs(body["volume_mm3"]), 1e-9)
-        rows.append({"name": body["name"], "fusion_mm3": body["volume_mm3"], "solidcraft_mm3": vol, "ok": ok})
+            diff = _differences(body, pick, rel_tol)
+            row.update({k: v for k, v in diff.items() if k != "volume"})
+            row["ok"] = not diff
+            if pick.get("name") != body["name"]:
+                row["solidcraft_name"] = pick.get("name")
+        rows.append(row)
     for extra in got:
         rows.append({"name": extra.get("name"), "fusion_mm3": None,
                      "solidcraft_mm3": extra.get("volume_mm3"), "ok": False})

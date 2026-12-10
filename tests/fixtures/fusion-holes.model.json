@@ -1,0 +1,482 @@
+{
+ "source": {
+  "design": "Untitled",
+  "fusion": "2707.1.23"
+ },
+ "parameters": [],
+ "timeline": [
+  {
+   "type": "sketch",
+   "name": "Block",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      0.0
+     ],
+     "end": [
+      80.0,
+      0.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      80.0,
+      0.0
+     ],
+     "end": [
+      80.0,
+      40.0
+     ],
+     "points": {
+      "start": 2,
+      "end": 3
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      80.0,
+      40.0
+     ],
+     "end": [
+      0.0,
+      40.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      0.0,
+      40.0
+     ],
+     "end": [
+      0.0,
+      0.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 1
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Extrude1",
+   "type": "extrude",
+   "sketch": "Block",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:0",
+      "line:1",
+      "line:2"
+     ]
+    }
+   ],
+   "operation": "new",
+   "direction": "positive",
+   "distance": {
+    "v": 20.0,
+    "expr": "20 mm",
+    "kind": "length"
+   },
+   "taper": {
+    "v": 0.0,
+    "expr": "0.0 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Block"
+   ]
+  },
+  {
+   "name": "Hole1",
+   "type": "hole",
+   "positions": [
+    [
+     15.0,
+     20.0,
+     20.0
+    ]
+   ],
+   "direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "diameter": {
+    "v": 6.000000000000001,
+    "expr": "6 mm",
+    "kind": "length"
+   },
+   "depth": {
+    "v": 12.000000000000002,
+    "expr": "12 mm",
+    "kind": "length"
+   },
+   "tip_angle": {
+    "v": 118.00000000000001,
+    "expr": "118 deg",
+    "kind": "angle"
+   },
+   "hole_type": "simple",
+   "new_bodies": [
+    "Block"
+   ]
+  },
+  {
+   "name": "Hole2",
+   "type": "hole",
+   "positions": [
+    [
+     40.0,
+     20.0,
+     20.0
+    ]
+   ],
+   "direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "diameter": {
+    "v": 5.0,
+    "expr": "5 mm",
+    "kind": "length"
+   },
+   "depth": {
+    "v": 15.0,
+    "expr": "15 mm",
+    "kind": "length"
+   },
+   "tip_angle": {
+    "v": 180.0,
+    "expr": "180 deg",
+    "kind": "angle"
+   },
+   "hole_type": "counterbore",
+   "cb_diameter": {
+    "v": 9.0,
+    "expr": "9 mm",
+    "kind": "length"
+   },
+   "cb_depth": {
+    "v": 4.0,
+    "expr": "4 mm",
+    "kind": "length"
+   },
+   "new_bodies": [
+    "Block"
+   ]
+  },
+  {
+   "name": "Hole3",
+   "type": "hole",
+   "positions": [
+    [
+     65.0,
+     20.0,
+     20.0
+    ]
+   ],
+   "direction": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "diameter": {
+    "v": 4.0,
+    "expr": "4 mm",
+    "kind": "length"
+   },
+   "hole_type": "countersink",
+   "cs_diameter": {
+    "v": 8.0,
+    "expr": "8 mm",
+    "kind": "length"
+   },
+   "cs_angle": {
+    "v": 90.0,
+    "expr": "90 deg",
+    "kind": "angle"
+   },
+   "new_bodies": [
+    "Block"
+   ]
+  },
+  {
+   "name": "Chamfer1",
+   "type": "chamfer",
+   "sets": [
+    {
+     "edges": [
+      [
+       40.0,
+       0.0,
+       20.0
+      ]
+     ],
+     "body": "Block",
+     "tangent_chain": false,
+     "distance": {
+      "v": 2.0,
+      "expr": "2 mm",
+      "kind": "length"
+     },
+     "distance2": {
+      "v": 3.0000000000000004,
+      "expr": "3 mm",
+      "kind": "length"
+     }
+    }
+   ],
+   "new_bodies": [
+    "Block"
+   ]
+  },
+  {
+   "name": "Chamfer2",
+   "type": "chamfer",
+   "sets": [
+    {
+     "edges": [
+      [
+       40.0,
+       40.0,
+       20.0
+      ]
+     ],
+     "body": "Block",
+     "tangent_chain": false,
+     "distance": {
+      "v": 2.0,
+      "expr": "2 mm",
+      "kind": "length"
+     },
+     "angle": {
+      "v": 29.999999999999996,
+      "expr": "30 deg",
+      "kind": "angle"
+     }
+    }
+   ],
+   "new_bodies": [
+    "Block"
+   ]
+  },
+  {
+   "type": "sketch",
+   "name": "Wedge",
+   "plane": {
+    "origin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "x_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "origin_point": 0,
+   "entities": [
+    {
+     "key": "line:0",
+     "kind": "line",
+     "construction": true,
+     "start": [
+      100.0,
+      0.0
+     ],
+     "end": [
+      100.0,
+      -20.0
+     ],
+     "points": {
+      "start": 1,
+      "end": 2
+     }
+    },
+    {
+     "key": "line:1",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      110.0,
+      0.0
+     ],
+     "end": [
+      130.0,
+      0.0
+     ],
+     "points": {
+      "start": 3,
+      "end": 4
+     }
+    },
+    {
+     "key": "line:2",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      130.0,
+      0.0
+     ],
+     "end": [
+      130.0,
+      -15.0
+     ],
+     "points": {
+      "start": 4,
+      "end": 5
+     }
+    },
+    {
+     "key": "line:3",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      130.0,
+      -15.0
+     ],
+     "end": [
+      110.0,
+      -15.0
+     ],
+     "points": {
+      "start": 5,
+      "end": 6
+     }
+    },
+    {
+     "key": "line:4",
+     "kind": "line",
+     "construction": false,
+     "start": [
+      110.0,
+      -15.0
+     ],
+     "end": [
+      110.0,
+      0.0
+     ],
+     "points": {
+      "start": 6,
+      "end": 3
+     }
+    }
+   ],
+   "constraints": [],
+   "dimensions": []
+  },
+  {
+   "name": "Revolve1",
+   "type": "revolve",
+   "sketch": "Wedge",
+   "profiles": [
+    {
+     "curves": [
+      "line:3",
+      "line:2",
+      "line:1",
+      "line:4"
+     ]
+    }
+   ],
+   "axis": {
+    "kind": "sketch_line",
+    "sketch": "Wedge",
+    "key": "line:0",
+    "origin": [
+     100.0,
+     0.0,
+     0.0
+    ],
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "operation": "new",
+   "angle": {
+    "v": 90.0,
+    "expr": "90 deg",
+    "kind": "angle"
+   },
+   "symmetric": false,
+   "new_bodies": [
+    "Wedge"
+   ]
+  }
+ ],
+ "bodies": [
+  {
+   "name": "Block",
+   "volume_mm3": 62556.05178278223,
+   "area_mm2": 11745.979208119217,
+   "center_mm": [
+    40.028551676618065,
+    20.045624093688286,
+    9.890951516184574
+   ]
+  },
+  {
+   "name": "Wedge",
+   "volume_mm3": 9424.777960769386,
+   "area_mm2": 2799.114857512857,
+   "center_mm": [
+    113.79342840129758,
+    13.793428401297588,
+    7.4999999999999964
+   ]
+  }
+ ],
+ "warnings": []
+}
